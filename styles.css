@@ -1,0 +1,185 @@
+/* =========================================================
+   Obsidian Spatial Tech — Architectural Portfolio Styles
+   Synced from Stitch Project 957122748474521994
+   ========================================================= */
+
+:root {
+  --obsidian-bg: #090A0F;
+  --slate-surface: #12151E;
+  --slate-elevated: #1A1E2B;
+  --electric-cyan: #00D2FF;
+  --electric-blue: #3B82F6;
+  --pure-white: #FFFFFF;
+  --cool-silver: #A0ADB3;
+  --muted-silver: #859399;
+  --surface-border: #263237;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Subtle architectural grid background overlay */
+.spatial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Pointer-tracking radial ambient glow for Bento cards */
+.bento-glow-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.bento-glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease-in-out;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(0, 210, 255, 0.14),
+    rgba(59, 130, 246, 0.05) 45%,
+    transparent 75%
+  );
+  z-index: 0;
+}
+
+.bento-glow-card:hover::before {
+  opacity: 1;
+}
+
+.bento-glow-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header scroll refinement */
+#site-nav.is-scrolled {
+  background-color: rgba(18, 21, 30, 0.9);
+  border-color: rgba(0, 210, 255, 0.22);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 210, 255, 0.08);
+}
+
+/* Active navigation indicator */
+.nav-link {
+  position: relative;
+}
+
+.nav-link.is-active {
+  color: var(--pure-white);
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--electric-cyan), var(--electric-blue));
+  box-shadow: 0 0 10px rgba(0, 210, 255, 0.7);
+}
+
+/* Subtle reveal animation */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 450ms cubic-bezier(0.2, 0, 0, 1),
+              transform 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal animation */
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease-out;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-panel {
+  transform: translateY(16px) scale(0.98);
+  transition: transform 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.modal-backdrop.is-open .modal-panel {
+  transform: translateY(0) scale(1);
+}
+
+/* Toast feedback */
+.toast-pill {
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.toast-pill.is-visible {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+/* Skill chip active state */
+.skill-chip.is-selected {
+  border-color: rgba(0, 210, 255, 0.75);
+  background-color: rgba(0, 210, 255, 0.14);
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.2);
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090A0F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #263237;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 210, 255, 0.55);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .modal-backdrop,
+  .modal-panel,
+  .toast-pill {
+    transition: none;
+  }
+}

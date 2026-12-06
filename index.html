@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="科技展覽專案執行作品集 2024 - 2026｜將空間視覺轉化為專業執行，累計負責 32 場國際展會、服務 46+ 跨行業客戶。">
+  <title>專案執行 | 科技展覽專案管理作品集 2024 - 2026</title>
+
+  <!-- Tailwind CSS CDN + Obsidian Spatial Tech Design System Config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="tailwind.config.js"></script>
+
+  <!-- Typography: Space Grotesk, Ubuntu, Noto Sans TC, Space Mono & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- Custom Architectural Glassmorphism & Micro-interaction Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-obsidian-bg text-pure-white font-body antialiased selection:bg-electric-cyan/30 selection:text-pure-white">
+
+  <div class="min-h-screen flex flex-col relative overflow-x-hidden spatial-grid-bg">
+
+    <!-- 1. 頂部懸浮導覽列（Glassmorphism） -->
+    <header class="fixed top-gutter-md left-0 right-0 z-50 px-gutter-md md:px-page-margin">
+      <nav
+        id="site-nav"
+        aria-label="主導覽列"
+        class="max-w-7xl mx-auto rounded-full bg-slate-surface/75 backdrop-blur-md border border-pure-white/10 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md shadow-[0_8px_32px_rgba(0,0,0,0.45)] transition-all duration-surface-enter ease-surface-enter"
+      >
+        <!-- 左側：極簡幾何線框 Logo ＋「專案執行」 -->
+        <a
+          href="#hero"
+          class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded-full pr-gutter-sm"
+        >
+          <svg class="w-8 h-8 text-electric-cyan shrink-0 transition-transform duration-state-change group-hover:scale-105" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.85"></rect>
+            <path d="M10 22V10L22 10" stroke="currentColor" stroke-width="1.5"></path>
+            <path d="M10 16H18M16 16V22" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.6"></path>
+            <circle cx="22" cy="22" r="2" fill="currentColor"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white tracking-tight">專案執行</span>
+        </a>
+
+        <!-- 右側：「專案作品頁」、「關於我」，以及微發光膠囊按鈕「聯絡我」 -->
+        <div class="flex items-center gap-gutter-md md:gap-gutter-xl">
+          <a
+            href="#projects"
+            data-design-text-token="label-lg"
+            class="nav-link hidden sm:inline-block font-label text-label-lg text-cool-silver hover:text-pure-white transition-colors duration-state-change ease-state-change"
+          >專案作品頁</a>
+          <a
+            href="#about"
+            data-design-text-token="label-lg"
+            class="nav-link hidden sm:inline-block font-label text-label-lg text-cool-silver hover:text-pure-white transition-colors duration-state-change ease-state-change"
+          >關於我</a>
+
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="#contact"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded-full bg-electric-cyan/15 text-pure-white border border-electric-cyan/60 backdrop-blur-md shadow-[0_0_20px_rgba(0,210,255,0.22)] hover:bg-electric-cyan/25 hover:border-electric-cyan hover:shadow-[0_0_28px_rgba(0,210,255,0.4)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">聯絡我</span>
+          </a>
+
+          <!-- Mobile menu toggle -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="開啟導覽選單"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full bg-obsidian-bg/60 border border-pure-white/15 text-pure-white hover:border-electric-cyan/60 hover:text-electric-cyan transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+          >
+            <span id="mobile-menu-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden sm:hidden max-w-7xl mx-auto mt-gutter-sm rounded-lg bg-slate-surface/95 backdrop-blur-md border border-pure-white/10 p-gutter-md shadow-[0_12px_36px_rgba(0,0,0,0.6)]"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#projects" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-cool-silver hover:text-pure-white hover:bg-pure-white/5 transition-colors">專案作品頁</a>
+          <a href="#about" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-cool-silver hover:text-pure-white hover:bg-pure-white/5 transition-colors">關於我</a>
+          <a href="#contact" class="px-gutter-md py-gutter-sm rounded-md font-label text-label-lg text-electric-cyan hover:bg-electric-cyan/10 transition-colors">聯絡我</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col">
+
+      <!-- 2. 首屏主視覺（Hero Section） -->
+      <section id="hero" class="relative min-h-screen flex items-center justify-center px-gutter-lg md:px-page-margin pt-section pb-gutter-xl overflow-hidden">
+        <!-- 背景攝影 + 深色漸層遮罩 -->
+        <div class="absolute inset-0 z-0">
+          <img
+            src="images/hero_exhibition_hall.jpg"
+            alt="具備建築光影線條與人物動態殘影的科技展覽空間"
+            class="w-full h-full object-cover object-center opacity-70"
+          >
+          <div class="absolute inset-0 bg-gradient-to-b from-obsidian-bg/80 via-obsidian-bg/60 to-obsidian-bg"></div>
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian-bg/90 via-obsidian-bg/40 to-obsidian-bg/90"></div>
+          <!-- 空間電光青藍頂部光暈 -->
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-electric-cyan/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+        </div>
+
+        <!-- 主視覺文案與 CTA -->
+        <div class="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-start gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-slate-surface/70 border border-pure-white/10 backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-electric-cyan shadow-[0_0_10px_rgba(0,210,255,0.9)]" aria-hidden="true"></span>
+            <span data-design-text-token="mono-tag" class="font-mono text-mono-tag text-electric-cyan">EXHIBITION PROJECT MANAGEMENT</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-pure-white text-balance">
+            專案作品 2024 - 2026
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-cool-silver max-w-prose text-pretty">
+            將空間視覺轉化為專業執行，為展會活動打造卓越體驗。
+          </p>
+
+          <div class="pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <a
+              href="#projects"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-pure-white/10 text-pure-white border border-pure-white/20 backdrop-blur-md hover:bg-pure-white/15 hover:border-electric-cyan/60 hover:shadow-[0_0_24px_rgba(0,210,255,0.25)] transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
+            >
+              <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">search</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">查看項目</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 核心數據亮點區（3欄式發光玻璃卡片 Bento Grid） -->
+      <section aria-label="核心數據亮點" class="px-gutter-lg md:px-page-margin py-gutter-xl relative z-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- 卡片 1 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bento-glow-card reveal-up h-full relative overflow-hidden rounded-lg bg-slate-surface/85 border border-pure-white/10 backdrop-blur-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-electric-cyan/40 transition-colors duration-state-change ease-state-change"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2
+                data-design-text-token="mono-metric"
+                data-count-target="46"
+                data-count-suffix="+"
+                class="font-mono text-mono-metric-mobile md:text-mono-metric text-pure-white tabular-nums"
+              >46+</h2>
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shadow-[0_0_12px_rgba(0,210,255,0.85)]" aria-hidden="true"></span>
+            </header>
+            <div class="pt-gutter-sm border-t border-pure-white/10">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cool-silver">跨行業客戶</p>
+            </div>
+          </article>
+
+          <!-- 卡片 2 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bento-glow-card reveal-up h-full relative overflow-hidden rounded-lg bg-slate-surface/85 border border-pure-white/10 backdrop-blur-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-electric-cyan/40 transition-colors duration-state-change ease-state-change"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2
+                data-design-text-token="mono-metric"
+                data-count-target="32"
+                data-count-suffix=""
+                class="font-mono text-mono-metric-mobile md:text-mono-metric text-pure-white tabular-nums"
+              >32</h2>
+              <span class="w-2 h-2 rounded-full bg-electric-blue shadow-[0_0_12px_rgba(59,130,246,0.85)]" aria-hidden="true"></span>
+            </header>
+            <div class="pt-gutter-sm border-t border-pure-white/10">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cool-silver">全球展覽項目</p>
+            </div>
+          </article>
+
+          <!-- 卡片 3 -->
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bento-glow-card reveal-up h-full relative overflow-hidden rounded-lg bg-slate-surface/85 border border-pure-white/10 backdrop-blur-md p-gutter-xl flex flex-col justify-between gap-gutter-md hover:border-electric-cyan/40 transition-colors duration-state-change ease-state-change"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2
+                data-design-text-token="mono-metric"
+                data-count-target="57"
+                data-count-suffix="%"
+                class="font-mono text-mono-metric-mobile md:text-mono-metric text-pure-white tabular-nums"
+              >57%</h2>
+              <span class="w-2 h-2 rounded-full bg-electric-cyan shadow-[0_0_12px_rgba(0,210,255,0.85)]" aria-hidden="true"></span>
+            </header>
+            <div class="pt-gutter-sm border-t border-pure-white/10">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cool-silver">核心客戶次年回訪率</p>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. 精選展覽專案（3欄式高對比作品展示卡） -->
+      <section id="projects" class="px-gutter-lg md:px-page-margin py-section">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- 區塊標題：左側「精選展覽專案」，右側按鈕「所有項目 →」 -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white">精選展覽專案</h2>
+            <button
+              id="toggle-all-projects"
+              type="button"
+              aria-expanded="false"
+              aria-controls="extra-projects-container"
+              class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-slate-surface/80 border border-pure-white/15 backdrop-blur-md text-pure-white hover:border-electric-cyan/60 hover:text-electric-cyan transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">所有項目 →</span>
+            </button>
+          </div>
+
+          <!-- 3欄式高對比作品展示卡 -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- 卡片 1：FOXCONN -->
+            <!-- COMPONENT: card-interactive -->
+            <button
+              type="button"
+              data-project-trigger="foxconn"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="reveal-up group relative block w-full text-left overflow-hidden rounded-lg bg-slate-surface border border-pure-white/10 hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change min-h-[380px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <img
+                src="images/project_foxconn.jpg"
+                alt="FOXCONN 大型科技展場執行實景"
+                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-bg via-obsidian-bg/60 to-transparent"></div>
+              <div class="relative h-full min-h-[380px] flex flex-col justify-between p-gutter-xl">
+                <div class="flex justify-end">
+                  <span class="w-9 h-9 rounded-full bg-obsidian-bg/60 border border-pure-white/15 backdrop-blur-md inline-flex items-center justify-center text-pure-white/75 group-hover:border-electric-cyan/60 group-hover:text-electric-cyan transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-tag" class="inline-block w-fit px-gutter-sm py-gutter-xs rounded-sm bg-obsidian-bg/80 border border-electric-cyan/40 font-mono text-mono-tag text-electric-cyan backdrop-blur-md">大型科技展場執行</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">FOXCONN</h3>
+                </div>
+              </div>
+            </button>
+
+            <!-- 卡片 2：ASUS -->
+            <!-- COMPONENT: card-interactive -->
+            <button
+              type="button"
+              data-project-trigger="asus"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="reveal-up group relative block w-full text-left overflow-hidden rounded-lg bg-slate-surface border border-pure-white/10 hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change min-h-[380px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <img
+                src="images/project_asus.jpg"
+                alt="ASUS AI 運算主題展區實景"
+                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-bg via-obsidian-bg/60 to-transparent"></div>
+              <div class="relative h-full min-h-[380px] flex flex-col justify-between p-gutter-xl">
+                <div class="flex justify-end">
+                  <span class="w-9 h-9 rounded-full bg-obsidian-bg/60 border border-pure-white/15 backdrop-blur-md inline-flex items-center justify-center text-pure-white/75 group-hover:border-electric-cyan/60 group-hover:text-electric-cyan transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-tag" class="inline-block w-fit px-gutter-sm py-gutter-xs rounded-sm bg-obsidian-bg/80 border border-electric-cyan/40 font-mono text-mono-tag text-electric-cyan backdrop-blur-md">AI 運算主題展區</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">ASUS</h3>
+                </div>
+              </div>
+            </button>
+
+            <!-- 卡片 3：GIGABYTE -->
+            <!-- COMPONENT: card-interactive -->
+            <button
+              type="button"
+              data-project-trigger="gigabyte"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="reveal-up group relative block w-full text-left overflow-hidden rounded-lg bg-slate-surface border border-pure-white/10 hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change min-h-[380px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <img
+                src="images/project_gigabyte.jpg"
+                alt="GIGABYTE 伺服器與企業展位實景"
+                class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter"
+              >
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian-bg via-obsidian-bg/60 to-transparent"></div>
+              <div class="relative h-full min-h-[380px] flex flex-col justify-between p-gutter-xl">
+                <div class="flex justify-end">
+                  <span class="w-9 h-9 rounded-full bg-obsidian-bg/60 border border-pure-white/15 backdrop-blur-md inline-flex items-center justify-center text-pure-white/75 group-hover:border-electric-cyan/60 group-hover:text-electric-cyan transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_outward</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <span data-design-text-token="mono-tag" class="inline-block w-fit px-gutter-sm py-gutter-xs rounded-sm bg-obsidian-bg/80 border border-electric-cyan/40 font-mono text-mono-tag text-electric-cyan backdrop-blur-md">伺服器與企業展位</span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-pure-white">GIGABYTE</h3>
+                </div>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- 可展開的額外專案列（點擊「所有項目 →」展開） -->
+          <div id="extra-projects-container" class="hidden grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"></div>
+
+        </div>
+      </section>
+
+      <!-- 5. 合作廠商牆（Logo Wall） -->
+      <section aria-label="合作廠商" class="px-gutter-lg md:px-page-margin py-gutter-xl">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-pure-white">合作廠商</h2>
+            <span data-design-text-token="mono-tag" class="font-mono text-mono-tag text-cool-silver">TRUSTED PARTNERS</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+            <!-- ASUS -->
+            <button
+              type="button"
+              data-project-trigger="asus"
+              aria-label="檢視 ASUS 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-widest text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">ASUS</span>
+            </button>
+            <!-- GIGABYTE -->
+            <button
+              type="button"
+              data-project-trigger="gigabyte"
+              aria-label="檢視 GIGABYTE 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">GIGABYTE</span>
+            </button>
+            <!-- PEGATRON -->
+            <button
+              type="button"
+              data-project-trigger="pegatron"
+              aria-label="檢視 PEGATRON 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">PEGATRON</span>
+            </button>
+            <!-- wiwynn -->
+            <button
+              type="button"
+              data-project-trigger="wiwynn"
+              aria-label="檢視 wiwynn 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-normal text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">wiwynn</span>
+            </button>
+            <!-- msi -->
+            <button
+              type="button"
+              data-project-trigger="msi"
+              aria-label="檢視 msi 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-widest text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">msi</span>
+            </button>
+            <!-- FOXCONN -->
+            <button
+              type="button"
+              data-project-trigger="foxconn"
+              aria-label="檢視 FOXCONN 合作專案"
+              class="bento-glow-card group rounded-lg bg-slate-surface/70 border border-pure-white/10 p-gutter-lg flex items-center justify-center hover:border-electric-cyan/50 hover:bg-slate-elevated/80 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+            >
+              <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-cool-silver group-hover:text-pure-white transition-colors duration-state-change ease-state-change">FOXCONN</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 個人簡介（左右雙欄不對稱設計） -->
+      <section id="about" class="px-gutter-lg md:px-page-margin py-section">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- 左側：個人背影形象照（搭配柔和光暈與極細科技感外框） -->
+          <div class="lg:col-span-5 relative reveal-up">
+            <div class="relative rounded-xl p-gutter-xs bg-slate-surface/60 border border-electric-cyan/30 shadow-[0_0_40px_rgba(0,210,255,0.12)]">
+              <div class="overflow-hidden rounded-lg aspect-[3/4] relative bg-slate-surface">
+                <img
+                  src="images/profile_silhouette.jpg"
+                  alt="展覽專案執行經理背影形象照"
+                  class="w-full h-full object-cover object-center"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-bg/60 via-transparent to-transparent"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：個人簡介文案與膠囊標籤 -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg lg:pl-gutter-xl reveal-up">
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="mono-tag" class="font-mono text-mono-tag text-electric-cyan">PROFILE &amp; METHODOLOGY</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white">個人簡介</h2>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-cool-silver max-w-prose text-pretty">
+              擁有近3年跨領域大型展覽（Trade Show）專案執行與管理經驗，累計負責32場國際展會，服務46家跨產業客戶，涵蓋Foxconn、ASUS、GIGABYTE、MSI等指標性科技品牌，核心客戶次年回訪率達57%。擅長多專案管理、利害關係人管理與跨部門協作，將客戶需求轉化為可執行的展場策略，整合客戶、設計師與工務三方溝通，同步掌控時程、成本與品質，穩定將專案控制在預算範圍內，維持零重大超支。
+            </p>
+
+            <!-- 三個互動膠囊標籤 -->
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm">
+              <!-- COMPONENT: chip-action -->
+              <button
+                type="button"
+                data-skill-chip="多專案管理"
+                aria-pressed="false"
+                data-component-id="chip-action"
+                data-component-type="chip"
+                data-component-variant="action"
+                class="skill-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full bg-slate-surface border border-pure-white/15 text-pure-white hover:border-electric-cyan/60 hover:bg-electric-cyan/10 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">多專案管理</span>
+              </button>
+
+              <!-- COMPONENT: chip-action -->
+              <button
+                type="button"
+                data-skill-chip="三方溝通整合"
+                aria-pressed="false"
+                data-component-id="chip-action"
+                data-component-type="chip"
+                data-component-variant="action"
+                class="skill-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full bg-slate-surface border border-pure-white/15 text-pure-white hover:border-electric-cyan/60 hover:bg-electric-cyan/10 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">三方溝通整合</span>
+              </button>
+
+              <!-- COMPONENT: chip-action -->
+              <button
+                type="button"
+                data-skill-chip="零重大超支"
+                aria-pressed="false"
+                data-component-id="chip-action"
+                data-component-type="chip"
+                data-component-variant="action"
+                class="skill-chip inline-flex items-center px-gutter-md py-gutter-sm rounded-full bg-slate-surface border border-pure-white/15 text-pure-white hover:border-electric-cyan/60 hover:bg-electric-cyan/10 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-pure-white">零重大超支</span>
+              </button>
+            </div>
+
+            <!-- 技能標籤展開說明區 -->
+            <div
+              id="skill-detail-box"
+              class="hidden rounded-lg bg-slate-surface/80 border border-electric-cyan/30 px-gutter-lg py-gutter-md backdrop-blur-md"
+            >
+              <p id="skill-detail-text" class="font-body text-body-md text-cool-silver"></p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. 聯絡資料與頁尾（Contact & Footer） -->
+    <footer id="contact" class="px-gutter-lg md:px-page-margin pt-gutter-xl pb-section">
+      <div class="max-w-3xl mx-auto flex flex-col gap-gutter-xl">
+        <!-- 置中深色毛玻璃卡片區塊 -->
+        <!-- COMPONENT: card-action -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="bento-glow-card reveal-up rounded-xl bg-slate-surface/85 border border-pure-white/10 backdrop-blur-md p-gutter-xl md:p-12 flex flex-col items-center text-center gap-gutter-lg shadow-[0_0_50px_rgba(0,210,255,0.08)]"
+        >
+          <header class="flex flex-col gap-gutter-sm items-center">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white">聯絡資料</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-cool-silver">歡迎透過以下方式與我聯絡</p>
+          </header>
+
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-sm">
+            <!-- 電子郵件 -->
+            <div class="flex items-center justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-obsidian-bg/60 border border-pure-white/10 hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change group">
+              <a
+                href="mailto:abcd1234@gmail.com"
+                class="flex items-center gap-gutter-md min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded-sm"
+              >
+                <span class="material-symbols-outlined text-title-lg text-electric-cyan shrink-0" aria-hidden="true">mail</span>
+                <div class="flex flex-col items-start text-left min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cool-silver">電子郵件</span>
+                  <span data-design-text-token="mono-tag" class="font-mono text-mono-tag text-pure-white group-hover:text-electric-cyan transition-colors duration-state-change ease-state-change truncate">abcd1234@gmail.com</span>
+                </div>
+              </a>
+              <button
+                type="button"
+                data-copy-value="abcd1234@gmail.com"
+                data-copy-label="電子郵件"
+                aria-label="複製電子郵件"
+                title="複製電子郵件"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-surface/80 border border-pure-white/10 text-cool-silver hover:text-electric-cyan hover:border-electric-cyan/50 transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+
+            <!-- 聯絡電話 -->
+            <div class="flex items-center justify-between gap-gutter-sm p-gutter-lg rounded-lg bg-obsidian-bg/60 border border-pure-white/10 hover:border-electric-cyan/60 transition-colors duration-state-change ease-state-change group">
+              <a
+                href="tel:+886123456789"
+                class="flex items-center gap-gutter-md min-w-0 flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan rounded-sm"
+              >
+                <span class="material-symbols-outlined text-title-lg text-electric-cyan shrink-0" aria-hidden="true">call</span>
+                <div class="flex flex-col items-start text-left min-w-0">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-cool-silver">聯絡電話</span>
+                  <span data-design-text-token="mono-tag" class="font-mono text-mono-tag text-pure-white group-hover:text-electric-cyan transition-colors duration-state-change ease-state-change tabular-nums">+886 123 456 789</span>
+                </div>
+              </a>
+              <button
+                type="button"
+                data-copy-value="+886 123 456 789"
+                data-copy-label="聯絡電話"
+                aria-label="複製聯絡電話"
+                title="複製聯絡電話"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-surface/80 border border-pure-white/10 text-cool-silver hover:text-electric-cyan hover:border-electric-cyan/50 transition-colors duration-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Minimal Architectural Copyright Line -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm px-gutter-sm text-muted-silver">
+          <span class="font-mono text-mono-tag">© 2024 - 2026 EXHIBITION PROJECT MANAGEMENT</span>
+          <span class="font-mono text-mono-tag">OBSIDIAN SPATIAL TECH PORTFOLIO</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- 專案細節彈窗（Obsidian Glassmorphism Modal） -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modal-title"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-gutter-md md:p-gutter-xl bg-obsidian-bg/80 backdrop-blur-md"
+  >
+    <div class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-slate-surface/95 border border-pure-white/15 shadow-[0_24px_80px_rgba(0,0,0,0.75),0_0_40px_rgba(0,210,255,0.12)]">
+      <!-- Top Hero Banner -->
+      <div class="relative h-56 sm:h-64 overflow-hidden bg-obsidian-bg">
+        <img id="modal-image" src="" alt="" class="w-full h-full object-cover object-center">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-surface via-slate-surface/40 to-obsidian-bg/30"></div>
+
+        <!-- COMPONENT: button-icon -->
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="關閉專案詳情"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          class="absolute top-gutter-md right-gutter-md inline-flex items-center justify-center w-10 h-10 rounded-full bg-obsidian-bg/80 text-pure-white border border-pure-white/15 backdrop-blur-md hover:border-electric-cyan/60 hover:text-electric-cyan transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+
+        <div class="absolute bottom-gutter-lg left-gutter-lg right-gutter-lg flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="modal-tag" class="inline-block px-gutter-sm py-gutter-xs rounded-sm bg-obsidian-bg/80 border border-electric-cyan/40 font-mono text-mono-tag text-electric-cyan backdrop-blur-md"></span>
+            <span id="modal-year" class="font-mono text-mono-tag text-cool-silver"></span>
+          </div>
+          <h3 id="modal-title" class="font-headline text-headline-lg-mobile md:text-headline-lg text-pure-white"></h3>
+        </div>
+      </div>
+
+      <!-- Modal Content Body -->
+      <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Scope & Status Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-md border-b border-pure-white/10">
+          <div class="inline-flex items-center gap-gutter-sm text-pure-white">
+            <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">architecture</span>
+            <span id="modal-scale" class="font-label text-label-lg"></span>
+          </div>
+          <span id="modal-budget" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-cyan-tint/60 border border-electric-cyan/30 font-label text-label-sm text-electric-cyan"></span>
+        </div>
+
+        <!-- Metrics Row -->
+        <div id="modal-metrics" class="grid grid-cols-3 gap-gutter-md"></div>
+
+        <!-- Executive Summary -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-tag text-electric-cyan">PROJECT OVERVIEW</span>
+          <p id="modal-summary" class="font-body text-body-md text-cool-silver"></p>
+        </div>
+
+        <!-- Key Execution Highlights -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-tag text-electric-cyan">EXECUTION HIGHLIGHTS</span>
+          <ul id="modal-highlights" class="flex flex-col gap-gutter-sm"></ul>
+        </div>
+
+        <!-- Footer CTA -->
+        <div class="pt-gutter-md border-t border-pure-white/10 flex flex-wrap items-center justify-between gap-gutter-md">
+          <span class="font-body text-label-lg text-muted-silver">想了解更多展覽專案執行細節？</span>
+          <a
+            id="modal-contact-cta"
+            href="#contact"
+            class="inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-sm rounded-full bg-electric-cyan/15 text-pure-white border border-electric-cyan/60 hover:bg-electric-cyan/25 hover:border-electric-cyan hover:shadow-[0_0_24px_rgba(0,210,255,0.35)] transition-colors duration-state-change ease-state-change"
+          >
+            <span class="font-label text-label-lg">與我聯繫</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 複製成功通知 -->
+  <div
+    id="toast-notification"
+    role="status"
+    aria-live="polite"
+    class="toast-pill fixed bottom-gutter-lg left-1/2 z-50 inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-slate-elevated/95 border border-electric-cyan/50 backdrop-blur-md shadow-[0_8px_32px_rgba(0,0,0,0.6),0_0_20px_rgba(0,210,255,0.2)]"
+  >
+    <span class="material-symbols-outlined text-title-lg text-electric-cyan" aria-hidden="true">check_circle</span>
+    <span id="toast-message" class="font-label text-label-lg text-pure-white"></span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
