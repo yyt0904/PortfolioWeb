@@ -1,0 +1,20 @@
+# Unlisted portfolio policy:
+# Allow search engines to fetch HTML pages so they read and honor
+# <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">,
+# while disallowing direct crawling of exhibition image assets.
+
+User-agent: *
+Disallow: /images/
+Disallow: /PortfolioWeb/images/
+
+User-agent: Googlebot-Image
+Disallow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
